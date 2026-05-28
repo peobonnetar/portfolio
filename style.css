@@ -1,0 +1,411 @@
+/* --- LUXURY PORTFOLIO DESIGN SYSTEM --- */
+
+:root {
+  --bg-color: #fcfcfc;
+  --text-primary: #111111;
+  --text-secondary: #666666;
+  --text-muted: #999999;
+  --accent-color: #c5a880; /* ពណ៌មាសលង្ហិនបែប Luxury Muted Gold */
+  --border-color: #e5e5e5;
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "Inter", sans-serif;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bg-color);
+  color: var(--text-primary);
+  line-height: 1.7;
+  padding-top: 100px; /* បន្ថយពី 140px មកត្រឹម 100px */
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 1. Navbar Navigation */
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 45px 80px;
+  background-color: rgba(252, 252, 252, 0.9);
+  backdrop-filter: blur(10px);
+  z-index: 1000;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.02);
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--text-muted);
+  font-size: 15px;
+  margin-right: 40px;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  transition: color 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.logo {
+  font-family: var(--font-serif);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.5px;
+}
+
+.logo span {
+  color: var(--accent-color);
+}
+
+/* 2. Hero Component */
+.hero-layout {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 60px 80px 20px 80px; /* បន្ថយ Padding ខាងក្រោម (Bottom) មកត្រឹម 20px */
+  display: flex;
+  justify-content: flex-start;
+}
+
+.hero-text-container {
+  max-width: 900px;
+}
+
+.hero-headline {
+  font-family: var(--font-serif);
+  font-size: 64px;
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--text-primary);
+  margin-bottom: 25px; /* បន្ថយពី 50px មកត្រឹម 25px */
+  letter-spacing: -1.5px;
+}
+
+.link-about {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--accent-color);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  margin-bottom: 30px; /* បន្ថយពី 50px មកត្រឹម 30px */
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+}
+
+.link-about .arrow {
+  margin-left: 8px;
+  font-size: 16px;
+  transition: transform 0.3s ease;
+}
+
+.link-about:hover {
+  color: var(--text-primary);
+}
+
+.link-about:hover .arrow {
+  transform: translateX(6px);
+}
+
+.mini-socials {
+  display: flex;
+  gap: 25px;
+}
+
+.mini-socials a {
+  color: var(--text-primary);
+  font-size: 15px;
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease;
+}
+
+.mini-socials a:hover {
+  color: var(--accent-color);
+  transform: translateY(-2px);
+}
+
+/* 3. Experience Architecture */
+.experience-section {
+  max-width: 1300px;
+  margin: 40px auto 0 auto; /* បន្ថយ Margin-top ពី 120px មកត្រឹម 40px */
+  padding: 0 80px 100px 80px;
+}
+
+.section-title {
+  font-family: var(--font-serif);
+  font-size: 28px;
+  font-weight: 400;
+  margin-bottom: 60px;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 20px;
+  letter-spacing: -0.5px;
+}
+
+.experience-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 100px;
+}
+
+.exp-card {
+  display: flex;
+  gap: 30px;
+  border-top: 1px solid transparent;
+  padding-top: 20px;
+}
+
+.exp-number {
+  font-family: var(--font-serif);
+  font-size: 16px;
+  color: var(--accent-color);
+  font-style: italic;
+  font-weight: 600;
+}
+
+.exp-meta h3 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 5px;
+}
+
+.exp-meta .company {
+  display: inline-block;
+  font-size: 13px;
+  color: var(--text-secondary);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 20px;
+}
+
+.exp-content p {
+  font-size: 15px;
+  color: var(--text-secondary);
+  text-align: justify;
+  font-weight: 300;
+}
+
+/* 4. Luxury Images Showcase */
+.featured-image-wrapper {
+  width: 100%;
+  margin-top: 40px;
+  overflow: hidden;
+  background-color: #eaeaea;
+}
+
+.luxury-img {
+  width: 100%;
+  height: auto;
+  display: block;
+  object-fit: cover;
+  transition: transform 0.8s cubic-bezier(0.25, 1, 0.5, 1);
+}
+
+.featured-image-wrapper:hover .luxury-img {
+  transform: scale(1.03); /* រីកធំតិចៗបែបប្រណីតពេល Hover */
+}
+
+.luxury-placeholder {
+  width: 100%;
+  height: 450px;
+  background: linear-gradient(180deg, #f0f0f0, #e4e4e4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-muted);
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* 5. Inner Pages (About & Contact Layouts) */
+.inner-page-container {
+  max-width: 900px;
+  margin: 40px auto;
+  padding: 0 80px;
+}
+
+.page-title {
+  font-family: var(--font-serif);
+  font-size: 56px;
+  font-weight: 400;
+  color: var(--text-primary);
+  margin-bottom: 50px;
+  letter-spacing: -1px;
+}
+
+.bio-text p {
+  font-size: 17px;
+  color: var(--text-secondary);
+  margin-bottom: 30px;
+  font-weight: 300;
+  text-align: justify;
+}
+
+.bio-text .lead-text {
+  font-size: 22px;
+  color: var(--text-primary);
+  font-family: var(--font-serif);
+  line-height: 1.5;
+}
+
+.inner-img-margin {
+  margin-top: 80px;
+  margin-bottom: 60px;
+}
+
+/* Contact List Grid */
+.contact-subtitle {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 50px;
+  font-weight: 300;
+}
+
+.luxury-contact-container {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.luxury-contact-card {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--text-primary);
+  padding: 30px;
+  border: 1px solid var(--border-color);
+  background-color: transparent;
+  transition: all 0.4s ease;
+}
+
+.luxury-contact-card:hover {
+  background-color: #ffffff;
+  border-color: var(--text-primary);
+  transform: translateY(-2px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.02);
+}
+
+.card-icon {
+  font-size: 24px;
+  color: var(--accent-color);
+  margin-right: 25px;
+}
+
+.card-info h4 {
+  font-size: 14px;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 5px;
+}
+
+.card-info p {
+  font-size: 18px;
+  font-weight: 400;
+}
+
+.action-arrow {
+  margin-left: auto;
+  font-size: 18px;
+  color: var(--text-muted);
+  transition: transform 0.3s ease;
+}
+
+.luxury-contact-card:hover .action-arrow {
+  transform: translate(3px, -3px);
+  color: var(--text-primary);
+}
+
+/* 6. Utility Components */
+.scroll-top-btn {
+  position: fixed;
+  bottom: 50px;
+  right: 80px;
+  width: 50px;
+  height: 50px;
+  background-color: transparent;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: var(--text-primary);
+  font-size: 14px;
+  opacity: 0;
+  visibility: hidden;
+  transition: all 0.4s ease;
+}
+
+.scroll-top-btn.show {
+  opacity: 1;
+  visibility: visible;
+}
+
+.scroll-top-btn:hover {
+  background-color: var(--text-primary);
+  color: #ffffff;
+  border-color: var(--text-primary);
+}
+
+/* --- Responsive Adaptations --- */
+@media (max-width: 992px) {
+  .experience-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  .hero-headline {
+    font-size: 54px;
+  }
+}
+
+@media (max-width: 768px) {
+  body {
+    padding-top: 100px;
+  }
+  .navbar {
+    padding: 30px 40px;
+  }
+  .hero-layout,
+  .experience-section,
+  .inner-page-container {
+    padding: 40px 40px;
+  }
+  .hero-headline {
+    font-size: 42px;
+  }
+  .page-title {
+    font-size: 40px;
+  }
+  .scroll-top-btn {
+    right: 40px;
+    bottom: 40px;
+  }
+  .luxury-contact-card {
+    padding: 20px;
+  }
+  .card-info p {
+    font-size: 15px;
+  }
+}
